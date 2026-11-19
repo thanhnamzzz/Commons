@@ -145,8 +145,8 @@
         app:indicatorThinFactor="0.6"
         app:itemCornerRadius="14dp"
         app:itemFontFamily="@font/montserrat_alternates_medium"
-        app:itemIconSize="@dimen/_18sdp"
-        app:itemIconTitleSpacing="@dimen/_2sdp"
+        app:itemIconSize="0dp"
+        app:itemIconTitleSpacing="0dp"
         app:itemSpacing="@dimen/_2sdp"
         app:itemUnselectedBackground="#0D000000" />
 

@@ -63,8 +63,8 @@ class BottomNavigationFragment : SimpleFragment<FragmentBottomNavigationBinding>
 			BottomBarItem(
 				id = 1,
 				title = "Trang chủ",
-				iconSelectedRes = R.drawable.ic_home,
-				iconUnselectedRes = R.drawable.ic_home,
+//				iconSelectedRes = R.drawable.ic_home,
+//				iconUnselectedRes = R.drawable.ic_home,
 				iconTintSelected = colorSelected,
 				iconTintUnselected = colorUnselected,
 				textColorSelected = colorSelected,
@@ -74,8 +74,8 @@ class BottomNavigationFragment : SimpleFragment<FragmentBottomNavigationBinding>
 			BottomBarItem(
 				id = 2,
 				title = "Mua sắm",
-				iconSelectedRes = R.drawable.ic_shopping_bag,
-				iconUnselectedRes = R.drawable.ic_shopping_bag,
+//				iconSelectedRes = R.drawable.ic_shopping_bag,
+//				iconUnselectedRes = R.drawable.ic_shopping_bag,
 				iconTintSelected = colorSelected,
 				iconTintUnselected = colorUnselected,
 				textColorSelected = colorSelected,
@@ -85,8 +85,8 @@ class BottomNavigationFragment : SimpleFragment<FragmentBottomNavigationBinding>
 			BottomBarItem(
 				id = 3,
 				title = "Thư viện",
-				iconSelectedRes = R.drawable.ic_photo,
-				iconUnselectedRes = R.drawable.ic_photo,
+//				iconSelectedRes = R.drawable.ic_photo,
+//				iconUnselectedRes = R.drawable.ic_photo,
 				iconTintSelected = colorSelected,
 				iconTintUnselected = colorUnselected,
 				textColorSelected = colorSelected,
@@ -100,8 +100,8 @@ class BottomNavigationFragment : SimpleFragment<FragmentBottomNavigationBinding>
 				BottomBarItem(
 					id = 4,
 					title = "Cài đặt",
-					iconSelectedRes = R.drawable.ic_tune,
-					iconUnselectedRes = R.drawable.ic_tune,
+//					iconSelectedRes = R.drawable.ic_tune,
+//					iconUnselectedRes = R.drawable.ic_tune,
 					iconTintSelected = colorSelected,
 					iconTintUnselected = colorUnselected,
 					textColorSelected = colorSelected,

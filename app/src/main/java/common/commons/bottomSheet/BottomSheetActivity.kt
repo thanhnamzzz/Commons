@@ -1,6 +1,7 @@
 package common.commons.bottomSheet
 
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
@@ -50,6 +51,7 @@ class BottomSheetActivity :
 		bottomSheetBehavior.addBottomSheetCallback(object :
 			BottomSheetBehavior.BottomSheetCallback() {
 			override fun onStateChanged(bottomSheet: View, newState: Int) {
+				Log.d("Namzzz", "onStateChanged: bottomSheet:\nview: ${bottomSheet.tag}")
 				when (newState) {
 					BottomSheetBehavior.STATE_EXPANDED -> {
 						// Trạng thái mở rộng hoàn toàn
