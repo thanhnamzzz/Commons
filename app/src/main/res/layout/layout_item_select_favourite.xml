@@ -4,7 +4,7 @@
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:gravity="center"
-    android:paddingHorizontal="@dimen/_12sdp"
-    android:paddingVertical="@dimen/_15sdp"
+    android:paddingHorizontal="12dp"
+    android:paddingVertical="15dp"
     android:textColor="@color/black"
     android:textSize="14sp" />

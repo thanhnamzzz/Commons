@@ -41,8 +41,6 @@ dependencies {
 	implementation(libs.androidx.core.ktx)
 	implementation(libs.androidx.appcompat)
 	implementation(libs.material)
-	implementation(libs.sdp.android)
-	implementation(libs.ssp.android)
 	implementation(libs.lottie)
 //	Glide
 //	implementation(libs.glide)

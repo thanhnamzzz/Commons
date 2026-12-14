@@ -13,7 +13,7 @@
         android:id="@+id/layout_favorite"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/_10sdp"
+        android:layout_marginHorizontal="10dp"
         android:gravity="center_horizontal"
         app:flFlow="true" />
 
@@ -21,7 +21,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:spacing="@dimen/_2sdp"
+        android:spacing="2dp"
         app:overflowMode="menu">
 
         <com.google.android.material.button.MaterialButton
@@ -74,7 +74,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
         android:gravity="center"
-        android:spacing="@dimen/_4sdp"
+        android:spacing="4dp"
         app:checkedButton="@+id/btn_private"
         app:selectionRequired="true"
         app:singleSelection="true">

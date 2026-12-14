@@ -6,10 +6,10 @@
     android:background="@drawable/bg_toast_success"
     android:gravity="center"
     android:orientation="vertical"
-    android:paddingStart="@dimen/_16sdp"
-    android:paddingTop="@dimen/_3sdp"
-    android:paddingEnd="@dimen/_16sdp"
-    android:paddingBottom="@dimen/_6sdp">
+    android:paddingStart="16dp"
+    android:paddingTop="3dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="6dp">
 
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/image_toast"

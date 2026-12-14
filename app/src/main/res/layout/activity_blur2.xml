@@ -10,9 +10,9 @@
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/btn"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/_120sdp"
+        android:layout_height="120dp"
         android:layout_centerInParent="true"
-        android:layout_marginHorizontal="@dimen/_20sdp"
+        android:layout_marginHorizontal="20dp"
         android:background="@drawable/rounded"
         android:clickable="true"
         android:focusable="true"

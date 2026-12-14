@@ -134,11 +134,11 @@
     <common.libs.bottomNavigation.MyBottomNavigationView
         android:id="@+id/myBottomNav"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/_60sdp"
+        android:layout_height="60dp"
         android:layout_marginHorizontal="16dp"
         android:layout_marginBottom="16dp"
         android:background="@drawable/bg_rounded_card"
-        app:barElevation="@dimen/_3sdp"
+        app:barElevation="3dp"
         app:barPadding="8dp"
         app:indicatorAnimationMode="slideSpring"
         app:indicatorSpringTension="1.1"
@@ -147,7 +147,7 @@
         app:itemFontFamily="@font/montserrat_alternates_medium"
         app:itemIconSize="0dp"
         app:itemIconTitleSpacing="0dp"
-        app:itemSpacing="@dimen/_2sdp"
+        app:itemSpacing="2dp"
         app:itemUnselectedBackground="#0D000000" />
 
 </LinearLayout>
