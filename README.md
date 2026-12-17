@@ -19,7 +19,7 @@ dependencies {
 #### BaseApp:
 | Class | Description |
 | --- | --- |
-| `SimpleActivity` | A simple class is integrated with viewbinding for activity |
+| `SimpleActivity` | A simple class is integrated with viewbinding for activity. Hỗ trợ khoá hướng màn hình chỉ trên điện thoại (xem [Update 4.7](#update-47-adaptive-screen-orientation)) |
 | `SimpleFragment` | A simple class is integrated with viewbinding for fragment |
 #### CustomView:
 | View | Description |
@@ -65,30 +65,35 @@ Many extensions such as:
 - `MyToast`: a custom layout for Toast.
 - `ThemeApp`: functions for setting the app theme (night mode, light mode)
 
-## Update 5.0: AnimationView
-### Java
-#### Import render animations
+## Update 4.7: Adaptive screen orientation
+`SimpleActivity` có thể khoá hướng màn hình **chỉ trên điện thoại**. Trên màn hình rộng (tablet, foldable đang mở:
+smallest width >= 600dp) activity được để xoay tự do và tràn hết màn hình, không bị letterbox (đóng khung như điện thoại)
+theo chuẩn [Google Play adaptive quality – Tier 3](https://developer.android.com/blog/posts/google-play-adaptive-quality-standards).
 
-```java
-import io.virgo_common.common_libs.animationView.AnimationView;
+```kotlin
+class HomeActivity : SimpleActivity<ActivityHomeBinding>(ActivityHomeBinding::inflate) {
+    // Điện thoại: khoá dọc. Tablet / foldable: xoay tự do
+    override val phoneOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+}
+
+class PianoActivity : SimpleActivity<ActivityPianoBinding>(ActivityPianoBinding::inflate) {
+    // Điện thoại: khoá ngang. Tablet / foldable: xoay tự do
+    override val phoneOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+}
 ```
 
-#### Start animation
+| Thuộc tính | Mô tả |
+| --- | --- |
+| `phoneOrientation` | Hướng khoá trên điện thoại (`ActivityInfo.SCREEN_ORIENTATION_*`). Mặc định `UNSPECIFIED` = không khoá ở đâu cả (giống hành vi trước bản 4.7) |
+| `largeScreenMinDp` | Ngưỡng smallest width (dp) được coi là màn hình rộng. Mặc định `600` |
+| `isLargeScreen` | `true` khi chạy trên tablet / foldable đang mở |
 
-```java
-// Declare TextView
-TextView AppleText = findViewById(R.id.TextView);
+Lưu ý:
+- Bỏ `android:screenOrientation` của activity trong `AndroidManifest.xml`, nếu không giá trị trong manifest vẫn áp dụng cả trên màn hình rộng.
+- Khai báo `android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"` để activity không bị tạo lại khi đổi hướng.
+- Thay đổi không tương thích ngược: activity con nào đã tự khai báo thuộc tính tên `phoneOrientation`, `largeScreenMinDp` hoặc `isLargeScreen` thì phải xoá đi (hoặc thêm `override`).
 
-// Create AnimationView Class
-AnimationView animationView = new AnimationView();
-
-// Set Animation
-animationView.setAnimation(Attention.Wobble(AppleText));
-animationView.setDuration(2000L);
-animationView.isLoop(true); //or false
-animationView.setDelayLoop(1000L);
-animationView.start();
-```
+## AnimationView
 ### Kotlin
 #### Import render animations
 
