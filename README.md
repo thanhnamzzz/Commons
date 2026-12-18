@@ -19,7 +19,7 @@ dependencies {
 #### BaseApp:
 | Class | Description |
 | --- | --- |
-| `SimpleActivity` | A simple class is integrated with viewbinding for activity. Hỗ trợ khoá hướng màn hình chỉ trên điện thoại (xem [Update 4.7](#update-47-adaptive-screen-orientation)) |
+| `SimpleActivity` | A simple class is integrated with viewbinding for activity. Hỗ trợ khoá hướng màn hình chỉ trên điện thoại (xem [Adaptive screen orientation](#adaptive-screen-orientation-47-48)) |
 | `SimpleFragment` | A simple class is integrated with viewbinding for fragment |
 #### CustomView:
 | View | Description |
@@ -65,10 +65,11 @@ Many extensions such as:
 - `MyToast`: a custom layout for Toast.
 - `ThemeApp`: functions for setting the app theme (night mode, light mode)
 
-## Update 4.7: Adaptive screen orientation
+## Adaptive screen orientation (4.7, 4.8)
 `SimpleActivity` có thể khoá hướng màn hình **chỉ trên điện thoại**. Trên màn hình rộng (tablet, foldable đang mở:
 smallest width >= 600dp) activity được để xoay tự do và tràn hết màn hình, không bị letterbox (đóng khung như điện thoại)
 theo chuẩn [Google Play adaptive quality – Tier 3](https://developer.android.com/blog/posts/google-play-adaptive-quality-standards).
+Khoá được xét lại mỗi khi màn hình đổi (gập / mở foldable), không chỉ lúc mở activity.
 
 ```kotlin
 class HomeActivity : SimpleActivity<ActivityHomeBinding>(ActivityHomeBinding::inflate) {
@@ -86,11 +87,41 @@ class PianoActivity : SimpleActivity<ActivityPianoBinding>(ActivityPianoBinding:
 | --- | --- |
 | `phoneOrientation` | Hướng khoá trên điện thoại (`ActivityInfo.SCREEN_ORIENTATION_*`). Mặc định `UNSPECIFIED` = không khoá ở đâu cả (giống hành vi trước bản 4.7) |
 | `largeScreenMinDp` | Ngưỡng smallest width (dp) được coi là màn hình rộng. Mặc định `600` |
-| `isLargeScreen` | `true` khi chạy trên tablet / foldable đang mở |
+| `isLargeScreen` | `true` khi màn hình đang dùng là tablet / foldable đang mở. Đo theo kích thước màn hình (cửa sổ lớn nhất màn hình cho phép), không theo cửa sổ hiện tại |
 
-Lưu ý:
-- Bỏ `android:screenOrientation` của activity trong `AndroidManifest.xml`, nếu không giá trị trong manifest vẫn áp dụng cả trên màn hình rộng.
-- Khai báo `android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"` để activity không bị tạo lại khi đổi hướng.
+Khai báo trong `AndroidManifest.xml`:
+```xml
+<activity
+    android:name=".HomeActivity"
+    android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" />
+```
+- Bỏ `android:screenOrientation` của activity, nếu không giá trị trong manifest vẫn áp dụng cả trên màn hình rộng.
+- `configChanges` cần đủ 4 giá trị trên để activity không bị tạo lại khi xoay, chia đôi màn hình, gập / mở foldable:
+
+| Giá trị | Khi nào đổi |
+| --- | --- |
+| `orientation` | Xoay dọc / ngang |
+| `screenSize` | Kích thước cửa sổ đổi (xoay, chia đôi màn hình, kéo cửa sổ) |
+| `smallestScreenSize` | Gập / mở foldable, kéo dãn cửa sổ trên tablet |
+| `screenLayout` | Nhóm kích thước / tỉ lệ màn hình đổi (thường đi kèm khi gập / mở) |
+
+- Tuỳ chọn: thêm `keyboard|keyboardHidden|navigation` để activity không bị tạo lại khi cắm / rút **bàn phím vật lý**
+  hoặc đổi thiết bị điều hướng (tablet, ChromeOS). Chỉ an toàn khi app không có resource theo bàn phím / điều hướng
+  (`values-keysexposed`, `-nokeys`, `-dpad`…).
+- Activity con override `onConfigurationChanged` thì phải gọi `super.onConfigurationChanged(newConfig)`, nếu không khoá
+  sẽ không được xét lại.
+
+### Thay đổi 4.8
+- **Sửa lỗi letterbox trên foldable:** mở app ở màn ngoài (bị khoá, VD dọc) rồi mở máy ra thì activity vẫn bị khoá và bị
+  letterbox, vì activity khai báo `configChanges` không bị tạo lại và khoá chỉ được xét trong `onCreate`. Từ 4.8 khoá được
+  xét lại trong `onConfigurationChanged`: mở máy ra thì bỏ khoá, gập lại thì khoá lại.
+- **`isLargeScreen` đo theo màn hình:** trước 4.8 đo theo `resources.configuration.smallestScreenWidthDp`. Khi activity
+  đang bị letterbox, configuration co lại bằng vùng letterbox nên luôn tưởng là điện thoại. Từ 4.8 đo theo cửa sổ lớn nhất
+  của màn hình (`WindowManager.maximumWindowMetrics`, Android 11+; Android 10 trở xuống dùng `Display.getRealSize`).
+  Hệ quả: chia đôi màn hình trên tablet vẫn tính là màn rộng (không khoá trong cửa sổ nhỏ).
+
+### Thay đổi 4.7
+- Thêm `phoneOrientation`, `largeScreenMinDp`, `isLargeScreen`.
 - Thay đổi không tương thích ngược: activity con nào đã tự khai báo thuộc tính tên `phoneOrientation`, `largeScreenMinDp` hoặc `isLargeScreen` thì phải xoá đi (hoặc thêm `override`).
 
 ## AnimationView

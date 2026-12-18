@@ -1,6 +1,7 @@
 package common.commons
 
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -37,6 +38,9 @@ import common.libs.views.ToastTheme
 import common.libs.views.TypeToast
 
 class MainActivity : SimpleActivity<ActivityMainBinding>(ActivityMainBinding::inflate) {
+	// Khoá dọc trên điện thoại / màn ngoài foldable, xoay tự do trên màn rộng (xem SimpleActivity.phoneOrientation).
+	override val phoneOrientation: Int = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+
 	private val animationButton: AnimationView by lazy {
 		AnimationView().apply {
 //			setAnimation(Attention.rubberBand(binding.btnAnimation))
