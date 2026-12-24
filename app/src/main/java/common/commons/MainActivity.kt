@@ -5,7 +5,6 @@ import android.content.pm.ActivityInfo
 import android.os.Bundle
 import android.util.Log
 import android.view.View
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.widget.PopupMenu
 import androidx.core.view.ViewCompat
@@ -24,7 +23,7 @@ import common.libs.animationView.Bounce
 import common.libs.extensions.PatternDate
 import common.libs.extensions.formatDate
 import common.libs.extensions.postDelayed
-import common.libs.extensions.hideSystemNavigationBar
+import common.libs.extensions.SimpleSystemBars
 import common.libs.extensions.isQ29Plus
 import common.libs.views.toastMess
 import common.libs.functions.openAppSettingsWifi
@@ -38,8 +37,10 @@ import common.libs.views.ToastTheme
 import common.libs.views.TypeToast
 
 class MainActivity : SimpleActivity<ActivityMainBinding>(ActivityMainBinding::inflate) {
-	// Khoá dọc trên điện thoại / màn ngoài foldable, xoay tự do trên màn rộng (xem SimpleActivity.phoneOrientation).
-	override val phoneOrientation: Int = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+	// Khoá dọc trên điện thoại / màn ngoài foldable, xoay tự do trên màn rộng (xem SimpleActivity.simpleOrientation).
+	override val simpleOrientation: Int = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+	override val simpleSystemBars = SimpleSystemBars.HIDE_NAVIGATION
+	override val simpleTransparentBars: Boolean = true
 
 	private val animationButton: AnimationView by lazy {
 		AnimationView().apply {
@@ -51,14 +52,12 @@ class MainActivity : SimpleActivity<ActivityMainBinding>(ActivityMainBinding::in
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
-		enableEdgeToEdge()
 		setContentView(binding.root)
 		ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
 			val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
 			v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
 			insets
 		}
-		window.hideSystemNavigationBar()
 		val m1 = "yyyy-MM-dd HH:mm:ss".formatDate(2024, 9, 27)
 		val m2 = PatternDate.EEEE_dd_MM_yyyy.formatDate(2025, 10, 1)
 

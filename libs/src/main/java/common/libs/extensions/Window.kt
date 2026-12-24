@@ -8,11 +8,13 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 
+@Deprecated("Use ComponentActivity.applyTransparentSystemBars()")
 fun Window.updateStatusBarColors(backgroundColor: Int) {
     statusBarColor = backgroundColor
     updateStatusBarForegroundColor(backgroundColor)
 }
 
+@Deprecated("Use ComponentActivity.applyTransparentSystemBars()")
 fun Window.updateStatusBarForegroundColor(backgroundColor: Int) {
     if (isR30Plus()) {
         if (backgroundColor.getContrastColor() == DARK_GREY) {
@@ -43,11 +45,13 @@ fun Window.updateStatusBarForegroundColor(backgroundColor: Int) {
     }
 }
 
+@Deprecated("Use ComponentActivity.applyTransparentSystemBars()")
 fun Window.updateNavigationBarColors(backgroundColor: Int) {
     navigationBarColor = backgroundColor
     updateNavigationBarForegroundColor(backgroundColor)
 }
 
+@Deprecated("Use ComponentActivity.applyTransparentSystemBars()")
 fun Window.updateNavigationBarForegroundColor(backgroundColor: Int, showBackgroundNavigationBar: Boolean = true) {
     if (isR30Plus()) {
         if (backgroundColor.getContrastColor() == DARK_GREY) {

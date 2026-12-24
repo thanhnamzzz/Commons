@@ -19,7 +19,7 @@ dependencies {
 #### BaseApp:
 | Class | Description |
 | --- | --- |
-| `SimpleActivity` | A simple class is integrated with viewbinding for activity. Hỗ trợ khoá hướng màn hình chỉ trên điện thoại (xem [Adaptive screen orientation](#adaptive-screen-orientation-47-48)) |
+| `SimpleActivity` | A simple class is integrated with viewbinding for activity. Hỗ trợ khoá hướng màn hình chỉ trên điện thoại (xem [Adaptive screen orientation](#adaptive-screen-orientation-47-48)) và cài đặt system bar (xem [System bars](#system-bars-49)). Nâng cấp từ bản cũ: xem [Thay đổi 4.9](#thay-đổi-49) |
 | `SimpleFragment` | A simple class is integrated with viewbinding for fragment |
 #### CustomView:
 | View | Description |
@@ -43,8 +43,10 @@ Many extensions such as:
 - `VersionSDK`: function check version SDK
 - `View`: `VISIBLE`, `GONE`, `INVISIBLE`, view's point location (in screen)
 - `Window`:
-  + `updateStatusBarColors`
-  + `updateNavigationBarColors`
+  + `updateStatusBarColors`, `updateStatusBarForegroundColor`, `updateNavigationBarColors`, `updateNavigationBarForegroundColor`: deprecated từ 4.9, dùng `applyTransparentSystemBars`
+- `SystemBars`:
+  + `applyTransparentSystemBars`: status bar và navigation bar trong suốt, chữ đen / trắng tự tương phản với nền. Gọi sau `setContentView`, thay cho `enableEdgeToEdge`
+  + `applySimpleSystemBars`: ẩn / hiện status bar và navigation bar, gọi được lúc màn đang chạy
 #### Global Functions:
 - `ClipboardFunction`: `copyToClipboard` and `getTextFromClipboard`
 - `FileUtils`: check hidden directory, mineType of file, copy file, date file, size file, Video Resolution, Image Resolution
@@ -65,6 +67,72 @@ Many extensions such as:
 - `MyToast`: a custom layout for Toast.
 - `ThemeApp`: functions for setting the app theme (night mode, light mode)
 
+## System bars (4.9)
+### System bar trong suốt
+`SimpleActivity` tự làm status bar và navigation bar trong suốt, chữ đen / trắng tương phản với nền màn hình.
+Mặc định bật cho mọi activity kế thừa.
+
+```kotlin
+class HomeActivity : SimpleActivity<ActivityHomeBinding>(ActivityHomeBinding::inflate) {
+    // Tuỳ chọn: chỉ cần khi phía trên màn hình là ảnh hoặc header khác màu nền
+    override fun simpleBarsColor() = Color.BLACK
+}
+
+class OldActivity : SimpleActivity<ActivityOldBinding>(ActivityOldBinding::inflate) {
+    // Tắt: SimpleActivity không đụng tới system bar
+    override val simpleTransparentBars = false
+}
+```
+- Khi bật (mặc định), không gọi `enableEdgeToEdge` ở activity con nữa, vì lần gọi sau sẽ ghi đè.
+- Activity con vẫn phải tự thêm padding theo `WindowInsets`.
+- Màu nền tự đọc từ `android:background` của layout gốc, sau đó đến `windowBackground` của theme.
+- Activity không kế thừa `SimpleActivity` thì gọi `applyTransparentSystemBars()` sau `setContentView`.
+
+### Ẩn / hiện system bar
+```kotlin
+class GameActivity : SimpleActivity<ActivityGameBinding>(ActivityGameBinding::inflate) {
+    override val simpleSystemBars = SimpleSystemBars.HIDE_ALL
+}
+```
+
+| Giá trị | Status bar | Navigation bar |
+| --- | --- | --- |
+| `UNSPECIFIED` (mặc định) | Không đụng tới | Không đụng tới |
+| `SHOW_ALL` | Hiện | Hiện |
+| `HIDE_NAVIGATION` | Hiện | Ẩn |
+| `HIDE_STATUS` | Ẩn | Hiện |
+| `HIDE_ALL` | Ẩn | Ẩn |
+
+Đổi lúc màn đang chạy, VD khi vào / thoát chế độ toàn màn hình:
+```kotlin
+window.applySimpleSystemBars(SimpleSystemBars.HIDE_ALL) // ẩn cả hai
+window.applySimpleSystemBars(SimpleSystemBars.SHOW_ALL) // hiện lại cả hai
+```
+- Mỗi giá trị (trừ `UNSPECIFIED`) đặt trạng thái cho **cả hai** thanh. Chỉ muốn hiện status bar thì dùng `HIDE_NAVIGATION`.
+- `UNSPECIFIED` không hiện lại thanh đang ẩn, phải dùng `SHOW_ALL`.
+- Activity bị tạo lại thì quay về giá trị khai báo ở `simpleSystemBars`.
+- Thanh đang ẩn chỉ hiện tạm khi người dùng vuốt từ mép màn hình.
+
+### Thay đổi 4.9
+**Mới:** `simpleTransparentBars`, `simpleBarsColor()`, `simpleSystemBars` trong `SimpleActivity`; extension
+`applyTransparentSystemBars` và `applySimpleSystemBars`.
+
+**Không tương thích ngược.** Đổi tên trong `SimpleActivity`:
+
+| Trước 4.9 | Từ 4.9 |
+| --- | --- |
+| `phoneOrientation` | `simpleOrientation` |
+| `largeScreenMinDp` | `simpleLargeScreenDp` |
+| `isLargeScreen` | `isSimpleLargeScreen` |
+
+**Các bước nâng cấp từ 4.8 trở xuống:**
+1. Đổi tên các thuộc tính theo bảng trên. Chỗ nào còn override tên cũ sẽ bị lỗi biên dịch.
+2. Xoá `enableEdgeToEdge()` ở activity kế thừa `SimpleActivity`, nếu không nó sẽ ghi đè cài đặt mới.
+3. Kiểm tra từng màn đã thêm padding theo `WindowInsets` chưa. System bar trong suốt được bật mặc định nên nội dung tràn
+   xuống dưới các thanh. Màn chưa sẵn sàng thì override `simpleTransparentBars = false`.
+4. Thay các hàm `updateStatusBar...` / `updateNavigationBar...` bằng `simpleTransparentBars` hoặc
+   `applyTransparentSystemBars`. Hàm cũ vẫn chạy nhưng đã deprecated.
+
 ## Adaptive screen orientation (4.7, 4.8)
 `SimpleActivity` có thể khoá hướng màn hình **chỉ trên điện thoại**. Trên màn hình rộng (tablet, foldable đang mở:
 smallest width >= 600dp) activity được để xoay tự do và tràn hết màn hình, không bị letterbox (đóng khung như điện thoại)
@@ -74,20 +142,20 @@ Khoá được xét lại mỗi khi màn hình đổi (gập / mở foldable), k
 ```kotlin
 class HomeActivity : SimpleActivity<ActivityHomeBinding>(ActivityHomeBinding::inflate) {
     // Điện thoại: khoá dọc. Tablet / foldable: xoay tự do
-    override val phoneOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+    override val simpleOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
 }
 
 class PianoActivity : SimpleActivity<ActivityPianoBinding>(ActivityPianoBinding::inflate) {
     // Điện thoại: khoá ngang. Tablet / foldable: xoay tự do
-    override val phoneOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+    override val simpleOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
 }
 ```
 
 | Thuộc tính | Mô tả |
 | --- | --- |
-| `phoneOrientation` | Hướng khoá trên điện thoại (`ActivityInfo.SCREEN_ORIENTATION_*`). Mặc định `UNSPECIFIED` = không khoá ở đâu cả (giống hành vi trước bản 4.7) |
-| `largeScreenMinDp` | Ngưỡng smallest width (dp) được coi là màn hình rộng. Mặc định `600` |
-| `isLargeScreen` | `true` khi màn hình đang dùng là tablet / foldable đang mở. Đo theo kích thước màn hình (cửa sổ lớn nhất màn hình cho phép), không theo cửa sổ hiện tại |
+| `simpleOrientation` | Hướng khoá trên điện thoại (`ActivityInfo.SCREEN_ORIENTATION_*`). Mặc định `UNSPECIFIED` = không khoá ở đâu cả (giống hành vi trước bản 4.7) |
+| `simpleLargeScreenDp` | Ngưỡng smallest width (dp) được coi là màn hình rộng. Mặc định `600` |
+| `isSimpleLargeScreen` | `true` khi màn hình đang dùng là tablet / foldable đang mở. Đo theo kích thước màn hình (cửa sổ lớn nhất màn hình cho phép), không theo cửa sổ hiện tại |
 
 Khai báo trong `AndroidManifest.xml`:
 ```xml
@@ -110,6 +178,8 @@ Khai báo trong `AndroidManifest.xml`:
   (`values-keysexposed`, `-nokeys`, `-dpad`…).
 - Activity con override `onConfigurationChanged` thì phải gọi `super.onConfigurationChanged(newConfig)`, nếu không khoá
   sẽ không được xét lại.
+
+Tên thuộc tính trong hai mục dưới là tên của bản đó, từ 4.9 đã đổi (xem [Thay đổi 4.9](#thay-đổi-49)).
 
 ### Thay đổi 4.8
 - **Sửa lỗi letterbox trên foldable:** mở app ở màn ngoài (bị khoá, VD dọc) rồi mở máy ra thì activity vẫn bị khoá và bị

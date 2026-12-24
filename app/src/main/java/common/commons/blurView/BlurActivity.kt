@@ -3,7 +3,6 @@ package common.commons.blurView
 import android.content.Intent
 import android.os.Bundle
 import android.widget.SeekBar
-import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.DividerItemDecoration
@@ -16,7 +15,6 @@ class BlurActivity : SimpleActivity<ActivityBlurBinding>(ActivityBlurBinding::in
 	private lateinit var viewAdapter: ViewAdapter
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
-		enableEdgeToEdge()
 		setContentView(binding.root)
 		ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
 			val systemBars = insets.getInsets(
